@@ -1,0 +1,31 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: bird-ingress
+spec:
+  rules:
+    - host: bird.local
+      http:
+        paths:
+          - path: /api/ums
+            pathType: Prefix
+            backend:
+              service:
+                name: ums
+                port:
+                  number: 8080
+          - path: /api/twitter
+            pathType: Prefix
+            backend:
+              service:
+                name: twitter
+                port:
+                  number: 8080
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 80
+

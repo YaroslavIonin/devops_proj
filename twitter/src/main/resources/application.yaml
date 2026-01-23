@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: twitter
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:mysql}:3306/twitter?serverTimezone=UTC
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:passw}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+ums:
+  host: http://ums
+  port: 8080
+  paths:
+    user: /users/user
